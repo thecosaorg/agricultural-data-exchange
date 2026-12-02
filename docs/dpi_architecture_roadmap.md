@@ -1,23 +1,23 @@
-# DIASCA DPI Architecture & Integration Roadmap
+# Architecture & Integration Roadmap
 
-> **Comprehensive Specification for DIASCA Digital Public Infrastructure (DPI), API Contracts, OAuth Scopes, Event Streams, and Federation Model**
+> Proposed architecture, API contracts, OAuth scopes, event streams, and federation for the COSA Agricultural Data Exchange Reference.
 
 ---
 
 ## 🏛️ Executive Summary
 
-DIASCA (Data Interoperability for Agricultural Supply Chain Actors) defines a **Minimum Viable DPI** for agricultural traceability, regulatory compliance, and sustainability data exchange. 
+The exchange reference explores the components of a **Minimum Viable DPI** for agricultural traceability, regulatory due diligence, and sustainability data exchange. It grew out of COSA's contribution to the Digital Integration of Agricultural Supply Chains Alliance (DIASCA).
 
-This document outlines the architectural blueprint, integration model, capability scopes, hybrid API design, contribution provenance, event streaming, and federated topology required to deploy a production-grade DIASCA DPI service node.
+This roadmap describes the intended architecture. See the [reference node](../diasca-node/README.md) for what the repository currently provides.
 
 ---
 
-## 📍 1. What the Central DIASCA DPI Provides
+## 📍 1. Proposed Node Capabilities
 
-The central DIASCA DPI is **not** a software application for farmers or supply chain actors; it is a **shared digital infrastructure**.
+The proposed node would let farmers' tools and supply chain applications exchange data across systems.
 
 ```
-DIASCA DPI Node
+Proposed Exchange Node
 ├── 1. Canonical Data Model (9 V2 Core Entities: Person, Enterprise, Site, Relationship, Lot, Transaction, LotLineage, Claim, Evidence)
 ├── 2. Shared Identifiers (UUIDv4 canonical keys + cross-system mapping GLN, TaxID, GeoID)
 ├── 3. Validation Rules (Geometry area/winding, Lineage mass balance sum(input) >= sum(output), Date constraints)
@@ -30,19 +30,19 @@ DIASCA DPI Node
 
 ### Integration Philosophy
 
-A participating application **does not need to change its internal database schema**. An app does not need to store `Person`, `Site`, `Lot`, `Claim`, and `Evidence` internally using DIASCA table names or field names.
+A participating application can **keep its internal database schema** and map records such as `Person`, `Site`, `Lot`, `Claim`, and `Evidence` at the point of exchange.
 
-Instead, a participating app must only:
-1. **Understand** the relevant DIASCA canonical resources.
+For an integration, the application would:
+1. **Understand** the relevant Semantic Core resources.
 2. **Map** its internal objects to those canonical resources upon data exchange (e.g., mapping internal `member` or `producer` records to `Person`).
-3. **Respect** DIASCA canonical identifiers and validation rules when transmitting data.
+3. **Respect** the model's canonical identifiers and validation rules when transmitting data.
 4. **Declare** its capability scopes and authorization boundaries.
 
 ---
 
 ## 🔐 2. Tool Capabilities & Fine-Grained OAuth Scopes
 
-Access control in DIASCA is enforced through **granular capability scopes**, avoiding monolithic `read`/`write` roles.
+The proposed access control model uses **granular capability scopes** for individual actions.
 
 ### Fine-Grained OAuth Scopes Catalog
 
@@ -92,11 +92,11 @@ Access control in DIASCA is enforced through **granular capability scopes**, avo
 
 ## 🔀 3. Hybrid API Design (Resource CRUD + Custom Domain Operations)
 
-Unrestricted CRUD APIs allow systems to bypass business logic, obscure provenance, and overwrite data incorrectly. DIASCA implements a **Hybrid API Architecture**: standard RESTful CRUD endpoints for entity retrieval and basic creation, combined with **RPC-style Custom Domain Operations** for state transitions and business actions.
+Unrestricted CRUD APIs can bypass business logic, obscure provenance, and overwrite data incorrectly. The proposed hybrid API combines standard RESTful CRUD endpoints for retrieval and creation with **RPC-style domain operations** for state transitions and business actions.
 
 ```
                   ┌───────────────────────────────────────────────────────────┐
-                  │                 DIASCA Hybrid API Layer                   │
+                  │                   Hybrid API Layer                        │
                   └─────────────────────────────┬─────────────────────────────┘
                                                 │
                  ┌──────────────────────────────┴──────────────────────────────┐
@@ -152,7 +152,7 @@ Unrestricted CRUD APIs allow systems to bypass business logic, obscure provenanc
 
 ## 📜 4. Contribution Records & Information Graph Model
 
-DIASCA avoids "last-update-wins" overwrites by acting as an **Immutable Information Graph with Source Provenance**.
+The contribution model is designed to avoid "last-update-wins" overwrites by recording changes in an **immutable information graph with source provenance**.
 
 Rather than allowing external applications to directly edit canonical properties of a central record, applications submit **Contribution Records**.
 
@@ -188,7 +188,7 @@ POST /v2/sites/site-123:updateGeometry
 
 ## 🏷️ 5. Provenance & Metadata Model
 
-Every object and contribution in DIASCA distinguishes between **Ownership**, **Authorship**, **Authority**, and **Custody**.
+The proposed provenance model distinguishes between **Ownership**, **Authorship**, **Authority**, and **Custody** for each object and contribution.
 
 ### Four Core Questions
 
@@ -224,7 +224,7 @@ Every object and contribution in DIASCA distinguishes between **Ownership**, **A
 
 ## 🏗️ 6. Recommended Service Boundaries & Cloud Run Architecture
 
-To prevent unnecessary operational complexity, DIASCA is structured as a **Modular Monolith** (`diasca-api`) for initial deployment, designed for seamless future extraction into microservices if needed.
+The proposed initial deployment uses a **modular monolith** (`diasca-api`) to limit operational complexity and allow components to move to separate services if needed.
 
 ### Internal Component Layout
 
@@ -255,7 +255,7 @@ diasca-api
                     (TLS Termination & JWT Scope Checking)
                                      │
                                      ▼
-                    [ DIASCA API on Google Cloud Run ]
+                    [ Exchange API on Google Cloud Run ]
                        (Stateless Container: Go/Python)
                                      │
          ┌───────────────────────────┼───────────────────────────┐
@@ -274,7 +274,7 @@ Why **Google Cloud Run**:
 
 ## 📡 7. API Integration Event Topics
 
-DIASCA uses an Event-Driven Architecture to notify subscribing systems about changes without polling.
+The proposed event interface would notify subscribing systems about changes without polling.
 
 ### Event Catalog & Schema
 
@@ -313,7 +313,7 @@ Publish: site.identifier.attached        Publish: claim.created
 
 ## 🌐 8. Federated Architecture & "DPI of DPI" Model
 
-While a single central node suffices for a country or organization, the long-term vision aligns with GIZ's **"DPI of DPI" Federation Model**.
+A country or organization could operate its own node. The longer-term design explores how independently operated nodes could connect, drawing on GIZ's **"DPI of DPI" federation discussions**. The diagram shows an illustrative topology.
 
 ```
                            ┌─────────────────────────┐
@@ -324,12 +324,12 @@ While a single central node suffices for a country or organization, the long-ter
              ┌──────────────────────────┼──────────────────────────┐
              ▼                          ▼                          ▼
     [Country Node: Ivory Coast]   [Producer Node: COSA]     [Certification Node]
-    (DIASCA Core Implementation)  (DIASCA Core Implementation) (DIASCA Core Implementation)
+        (Semantic Core)              (Semantic Core)          (Semantic Core)
 ```
 
 ### Global Federation Layer Responsibilities
-1. **Node Discovery**: Locate national or organizational DIASCA nodes.
+1. **Node Discovery**: Locate national or organizational exchange nodes.
 2. **Trust Federation**: Verify cryptographic node identities and compliance certifications.
-3. **Schema Registry**: Publish canonical DIASCA versions and custom Exchange Profile extensions.
+3. **Schema Registry**: Publish Semantic Core versions and custom Exchange Profile extensions.
 4. **Cross-Network Identifiers**: Resolve global product lots across borders without duplicating underlying agricultural databases.
 5. **Consent & Authorization Exchange**: Manage farmer data privacy and consent tokens across network boundaries.

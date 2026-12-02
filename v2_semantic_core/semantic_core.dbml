@@ -1,9 +1,9 @@
 // ============================================================================
-// DIASCA Semantic Core V2 - Database Markup Language (DBML)
+// COSA Agricultural Data Exchange Reference: Semantic Core V2 - Database Markup Language (DBML)
 // ============================================================================
 //
 // Minimal semantic core for agricultural supply chain data exchange.
-// 9 core concepts developed by COSA under GIZ funding, with technical contributions from Hornbill.
+// 9 core concepts developed by COSA under GIZ funding, with technical contributions from Hornbill Ag.
 //
 // Philosophy: Interoperability requires a small shared semantic core,
 //             not a comprehensive data model.
@@ -14,7 +14,7 @@
 Project diasca_semantic_core {
   database_type: 'PostgreSQL'
   Note: '''
-    # DIASCA Semantic Core V2
+    # Semantic Core V2
 
     Minimal data model for agricultural supply chain interoperability.
 

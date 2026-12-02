@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://diasca.org/schemas/v2/relationship.json",
-  "title": "DIASCA Relationship Entity",
+  "title": "Relationship Entity",
   "description": "Represents connections between actors (Person/Enterprise) and/or Sites.",
   "type": "object",
   "required": ["relationship_id", "type", "created_at", "created_by_system"],

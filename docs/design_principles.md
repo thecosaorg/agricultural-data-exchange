@@ -1,6 +1,6 @@
 # Design Principles
 
-> Guiding principles for DIASCA data model design.
+> Guiding principles for the COSA Agricultural Data Exchange Reference.
 
 ## Status
 
@@ -14,7 +14,7 @@
 
 > Define the minimum shared vocabulary, then extend via exchange profiles.
 
-- The semantic core has only 6 concepts
+- The current Semantic Core has nine concepts
 - Exchange profiles add use-case-specific structure
 - No profile can break the core
 
@@ -22,8 +22,8 @@
 
 > Data exchange standards, not software.
 
-- DIASCA defines data structures, not applications
-- Any tool can implement DIASCA
+- The exchange reference defines data structures
+- Tools can adopt the Semantic Core and the exchange profiles relevant to them
 - No vendor lock-in
 
 ### 3. Implementation-Friendly
@@ -34,19 +34,19 @@
 - SQL, DBML, JSON schemas provided
 - Incremental adoption path
 
-### 4. Field-Proven
+### 4. Informed by Field Experience
 
 > Shaped by real implementation experience.
 
 - Lessons from EUDR implementations
-- Validated with NGOs and governments
+- Designed for practical use by implementers, including NGOs and governments
 - Practical over theoretical
 
 ### 5. Easy to Explain Visually
 
 > If you can't diagram it simply, it's too complex.
 
-- 6 concepts fit on one slide
+- The nine concepts fit in a single diagram
 - Relationships are intuitive
 - Non-technical stakeholders can understand
 

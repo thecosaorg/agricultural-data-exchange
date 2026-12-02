@@ -1,7 +1,6 @@
-# DIASCA DPI Node
+# COSA Agricultural Data Exchange Reference Node
 
-Reference implementation for the DIASCA Digital Public Infrastructure. 
-This is a Python/FastAPI modular monolith with a PostGIS database.
+This reference implementation uses FastAPI and PostGIS to demonstrate agricultural supply-chain data exchange. It uses the semantic core developed by COSA with funding from GIZ and technical contributions from Hornbill Ag, as part of COSA’s work with the Digital Integration of Agricultural Supply Chains Alliance (DIASCA).
 
 ## Quick Start
 

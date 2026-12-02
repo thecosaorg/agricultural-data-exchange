@@ -10,7 +10,7 @@ While not reported directly into Traces, this information may constitute part th
 
 ## Data Model
 
-[DBML](/dbml/diasca-model.md) file.
+[Archived V1 data model](../../../v1_original_model/dbml/diasca-model.dbml) (DBML).
 
 ## Summary of Attributes
 

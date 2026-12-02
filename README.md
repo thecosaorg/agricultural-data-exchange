@@ -1,22 +1,27 @@
-# DIASCA
+# COSA Agricultural Data Exchange Reference
 
-> **Digital Public Infrastructure for Agricultural Supply Chain Data Exchange**
+> Open data model, exchange profiles, and reference implementation for agricultural supply chains
 
-DIASCA (Data Interoperability for Agricultural Supply Chain Actors) defines a minimal, open data model for traceability, compliance, and sustainability in agricultural supply chains.
+The [Committee on Sustainability Assessment (COSA)](https://thecosa.org/) maintains this repository for teams building interoperable tools for agricultural supply chains.
 
-## 🎯 What is DIASCA?
+## What the exchange reference supports
 
-DIASCA is a **Minimum Viable DPI** (Digital Public Infrastructure) that enables:
-
-- **Interoperability** – Different systems can exchange data without vendor lock-in
-- **Traceability** – Track products from farm to market
-- **Compliance** – Support EUDR and other regulatory requirements
-- **Sustainability** – Capture farmer livelihoods and environmental metrics
+- **Interoperability** – Map data across independently managed systems
+- **Traceability** – Exchange information about products as they move from farm to market
+- **Due diligence** – Exchange data relevant to the EU Deforestation Regulation (EUDR) and other due diligence workflows
+- **Sustainability** – Share data about farmer livelihoods and environmental metrics
 
 ### Philosophy
 
 > Interoperability does **not** require a big data model.  
 > It requires a **small shared semantic core** and **clear exchange profiles**.
+
+## Project history and credits
+
+The exchange reference grew out of COSA’s contribution to the Digital Integration of Agricultural Supply Chains Alliance (DIASCA).
+
+- **V1** – [KingTide](https://kingtide.com/) worked with COSA during V1 and developed the original GeoJSON validation library. See the [archived V1 materials](v1_original_model/).
+- **V2** – COSA developed the [V2 Semantic Core](v2_semantic_core/semantic_core.md) with GIZ funding and technical contributions from [Hornbill Ag](https://www.hornbillag.com/).
 
 ## 📂 Repository Structure
 
@@ -97,13 +102,13 @@ Person / Enterprise ─── Relationship ─── Site
 - [DPI Architecture & Roadmap](docs/dpi_architecture_roadmap.md) – DPI capabilities, OAuth scopes, hybrid API, provenance, & Cloud Run architecture
 - [V2 Semantic Core](v2_semantic_core/semantic_core.md) – Minimal 9-concept core specification
 - [Architecture Evolution](ARCHITECTURE_EVOLUTION.md) – Rationale and transition from V1 to V2
-- [EUDR Exchange Profile](exchange_profiles/eudr/eudr_profile.md) – EU Deforestation Regulation specification
+- [EUDR Exchange Profile](exchange_profiles/eudr/eudr_profile.md) – Data exchange for EUDR due diligence
 - [Compliance Profile](exchange_profiles/compliance/compliance_profile.md) – Audit & remediation tracking
 - [Sustainability Metrics Profile](exchange_profiles/metrics/sustainability_metrics_profile.md) – Socio-economic & ESG indicators
 - [GeoJSON Validator](tools/geojson-validator/README.md) – Plot geometry validation tool
 
 <details>
-<summary>V1 archive (reference only)</summary>
+<summary>V1 archive (original project materials)</summary>
 
 - [V1 ER Specification](v1_original_model/spec/er-spec.md) – Original comprehensive model
 - [Visual Overview (PDF)](v1_original_model/DIASCA%20data%20model%20Layman's%20terms%20-%2020250731.pdf) – Non-technical overview
@@ -120,7 +125,3 @@ Person / Enterprise ─── Relationship ─── Site
 ## ⚖️ License
 
 MIT License – See [LICENSE](LICENSE)
-
----
-
-_Maintained by [COSA](https://thecosa.org) – Committee on Sustainability Assessment_

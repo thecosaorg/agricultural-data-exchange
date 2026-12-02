@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://diasca.org/schemas/v2/evidence.json",
-  "title": "DIASCA Evidence Entity",
+  "title": "Evidence Entity",
   "description": "Represents supporting documentation, images, satellite data, or sensor observations linked to a Claim.",
   "type": "object",
   "required": ["evidence_id", "claim_id", "type", "source_name", "created_at", "created_by_system"],

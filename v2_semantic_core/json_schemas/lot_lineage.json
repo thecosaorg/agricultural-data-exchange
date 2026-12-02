@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://diasca.org/schemas/v2/lot_lineage.json",
-  "title": "DIASCA Lot Lineage Entity",
+  "title": "Lot Lineage Entity",
   "description": "Represents a transformation relationship linking an input Lot to an output Lot within a transformation event.",
   "type": "object",
   "required": ["lineage_id", "event_id", "input_lot_id", "output_lot_id", "input_qty", "output_qty", "transformation_type", "created_at", "created_by_system"],

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://diasca.org/schemas/v2/transaction.json",
-  "title": "DIASCA Transaction Entity",
+  "title": "Transaction Entity",
   "description": "Represents a timestamped supply chain activity, physical movement, or commercial exchange.",
   "type": "object",
   "required": ["transaction_id", "type", "timestamp", "created_at", "created_by_system"],

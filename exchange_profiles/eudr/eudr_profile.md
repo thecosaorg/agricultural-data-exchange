@@ -1,14 +1,14 @@
 # EUDR Exchange Profile
 
-> **Minimum Dataset Specification for EU Deforestation Regulation (EUDR) Article 9 Compliance**
+> **Reference data exchange profile for EU Deforestation Regulation (EUDR) due diligence**
 
-The EUDR Exchange Profile defines the exact data payloads, required fields, and validation rules necessary to construct a complete EUDR Due Diligence Statement (DDS) using the DIASCA V2 Semantic Core.
+The EUDR Exchange Profile illustrates how to exchange information relevant to EUDR due diligence using the V2 Semantic Core. Its example payload and validation rules describe this reference profile.
 
 ---
 
 ## 📋 Overview & Requirements
 
-Under EUDR Article 9, operators and traders placing relevant commodities (coffee, cocoa, rubber, palm oil, soy, wood, cattle) on the EU market must submit due diligence statements containing:
+The profile maps selected information used in due diligence under [EUDR Article 9](https://eur-lex.europa.eu/eli/reg/2023/1115/oj). The applicable legal requirements depend on the product and operator. The reference profile covers:
 
 1. **Description of product** (commodity type, quantity, net mass, trade name)
 2. **Country of production** (ISO 3166-1 alpha-2 code)
@@ -22,9 +22,9 @@ Under EUDR Article 9, operators and traders placing relevant commodities (coffee
 
 ---
 
-## 🧩 Mapping to DIASCA V2 Core
+## 🧩 Mapping to the V2 Semantic Core
 
-| EUDR Article 9 Requirement | DIASCA Entity | Field / Mapping |
+| Due Diligence Data | Semantic Core Entity | Field / Mapping |
 |----------------------------|---------------|-----------------|
 | Operator / Supplier Identity | `Enterprise` | `legal_name`, `registration_id`, `tax_id`, `gln`, `legal_address` |
 | Producer / Farmer Identity | `Person` | `name`, `role=farmer`, `linked_enterprise_id` |

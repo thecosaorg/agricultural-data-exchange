@@ -12,9 +12,9 @@ Impact investors, roasters, brand buyers, and NGOs measure farmer livelihoods (l
 
 ---
 
-## 🧩 Mapping to DIASCA V2 Core
+## 🧩 Mapping to the V2 Semantic Core
 
-| Indicator Category | DIASCA Entity | Mapping |
+| Indicator Category | Semantic Core Entity | Mapping |
 |-------------------|---------------|---------|
 | Living Income | `Claim` | `type=sustainability`, `key=annual_net_household_income`, `unit=USD` |
 | Yield per Hectare | `Claim` | `type=indicator`, `key=cherry_yield_ha`, `value=1200`, `unit=kg/ha` |

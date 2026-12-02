@@ -2,7 +2,7 @@
 
 > **Specification for Audit Findings, Corrective Actions, and Remediation Tracking**
 
-The Compliance Exchange Profile structures labor rights, child protection, environmental compliance, and safety remediation data using the DIASCA V2 Semantic Core.
+The Compliance Exchange Profile structures labor rights, child protection, environmental compliance, and safety remediation data using the V2 Semantic Core.
 
 ---
 
@@ -12,9 +12,9 @@ Compliance and certification programs (Fairtrade, Rainforest Alliance, internal 
 
 ---
 
-## 🧩 Mapping to DIASCA V2 Core
+## 🧩 Mapping to the V2 Semantic Core
 
-| Compliance Concept | DIASCA Entity | Mapping & Details |
+| Compliance Concept | Semantic Core Entity | Mapping & Details |
 |--------------------|---------------|-------------------|
 | Audited Entity (Farm/Worker) | `Person` / `Site` | Subject of audit observation |
 | Auditor / Auditing Body | `Person` / `Enterprise` | `role=auditor`, `enterprise_type=certifier` |

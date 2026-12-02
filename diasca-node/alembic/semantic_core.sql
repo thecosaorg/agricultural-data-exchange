@@ -1,5 +1,5 @@
 -- ============================================================================
--- DIASCA Semantic Core V2 - PostgreSQL DDL
+-- COSA Agricultural Data Exchange Reference - V2 semantic core DDL
 -- ============================================================================
 --
 -- Minimal semantic core for agricultural supply chain data exchange.
@@ -570,5 +570,5 @@ CREATE TRIGGER evidence_updated_at      BEFORE UPDATE ON evidence      FOR EACH 
 -- GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO diasca_app;
 
 -- ============================================================================
--- END OF DIASCA SEMANTIC CORE V2 DDL
+-- End of V2 semantic core DDL
 -- ============================================================================

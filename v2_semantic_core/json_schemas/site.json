@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://diasca.org/schemas/v2/site.json",
-  "title": "DIASCA Site Entity",
+  "title": "Site Entity",
   "description": "Represents a physical location in the supply chain (plot, farm, facility, warehouse, port).",
   "type": "object",
   "required": ["site_id", "name", "type", "created_at", "created_by_system"],

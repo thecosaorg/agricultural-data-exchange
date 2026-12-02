@@ -2,8 +2,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
-    title="DIASCA DPI Node",
-    description="Reference API for the DIASCA Digital Public Infrastructure",
+    title="COSA Agricultural Data Exchange Reference API",
+    description="Reference API for agricultural supply-chain data exchange.",
     version="0.1.0",
 )
 

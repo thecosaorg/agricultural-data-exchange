@@ -1,11 +1,10 @@
-# DIASCA Data Model – Architecture Evolution
+# COSA Agricultural Data Exchange Reference – Architecture Evolution
 
 ## Purpose of this Repository
 
-This repository contains the canonical DIASCA data model (DBML, SQL DDL, ER specification, and related tools) for agricultural supply chain data exchange.
+This repository contains COSA's open reference for agricultural supply chain data exchange, including the semantic model, exchange profiles, DBML and SQL schemas, and a reference implementation. The work grew out of COSA's contribution to the Digital Integration of Agricultural Supply Chains Alliance (DIASCA).
 
-**This version is NOT discarded.**  
-Instead, it becomes **Version 1 (V1)** of our thinking.
+The original comprehensive model is archived as **Version 1 (V1)** so readers can trace how the design evolved.
 
 The purpose of this project now is:
 
@@ -36,20 +35,20 @@ This led to a key realization:
 
 1. Maintain the **Minimal Semantic Core (V2)** as a small, shared interoperability baseline.
 2. Define **Exchange Profiles** (EUDR, Compliance, Livelihoods, Metrics, etc.) tailored for specific supply chain use cases.
-3. Specify a production-ready **DPI Architecture** including fine-grained OAuth capability scopes, hybrid APIs, contribution provenance, and event streaming.
+3. Document a proposed **DPI Architecture**, including fine-grained OAuth capability scopes, hybrid APIs, contribution provenance, and event streaming.
 4. Provide diagrams, DBML/SQL schemas, and JSON Schema contracts understandable by:
    - NGOs
    - Governments
    - Implementers
    - Software teams
 5. Align the work with DIASCA, DPI, SAFE, GIZ federation, and data space conversations.
-6. Propose practical answers to recurring DIASCA traceability and data exchange questions.
+6. Propose practical answers to recurring traceability and data exchange questions.
 
 ---
 
-## DIASCA as Digital Public Infrastructure (DPI)
+## Digital Public Infrastructure (DPI) Principles
 
-DIASCA aims to define a **Minimum Viable DPI** for agricultural supply chains.
+The exchange reference explores the building blocks of a **Minimum Viable DPI** for agricultural supply chains.
 
 ### What is DPI?
 
@@ -60,9 +59,9 @@ Digital Public Infrastructure refers to shared digital systems that enable inter
 - **Inclusive** – usable by small actors, not just large enterprises
 - **Foundational** – enables many use cases without prescribing solutions
 
-### How DIASCA Aligns with DPI Principles
+### How the Exchange Reference Applies DPI Principles
 
-| DPI Principle | DIASCA Approach |
+| DPI Principle | Approach |
 |---------------|-----------------|
 | Shared rails, not shared apps | Define data exchange standards, not software |
 | Minimal by design | Semantic Core with 9 concepts — Person, Enterprise, Site, Relationship, Lot, Transaction, LotLineage, Claim, Evidence |
@@ -72,9 +71,7 @@ Digital Public Infrastructure refers to shared digital systems that enable inter
 
 ### The MVP DPI Vision
 
-> DIASCA's Minimal Semantic Core is the **smallest possible shared vocabulary** that enables traceability, compliance, and sustainability data to flow between systems without requiring a central database or a single software platform.
-
-This positions DIASCA not as a product, but as **infrastructure**—a set of agreements that make interoperability possible.
+> The Minimal Semantic Core provides a **small shared vocabulary** designed to support traceability, compliance, and sustainability data exchange across independently run systems.
 
 ---
 
@@ -93,8 +90,6 @@ The repository is organized as follows:
     /eudr                   # EU Deforestation Regulation (EUDR) profile
     /compliance             # Compliance & remediation profile
     /metrics                # Sustainability metrics profile
-
-/diagrams                   # Visual documentation
 
 /docs                       # Additional documentation
     dpi_architecture_roadmap.md # DPI Architecture, API Contracts & OAuth Scopes
@@ -129,8 +124,8 @@ LICENSE                     # MIT License
 | **V2 Semantic Core** | Minimal 9-concept core: Person, Enterprise, Site, Relationship, Lot, Transaction, LotLineage, Claim, Evidence |
 | **JSON Schemas** | Formal Draft 2020-12 JSON Schema definitions for all 9 core entities |
 | **DPI Roadmap & Architecture** | Blueprint covering DPI features, fine-grained OAuth scopes, hybrid API design, provenance, & Cloud Run |
-| **Integration Mapping Guide** | Workflows for syncing internal systems with the DIASCA network |
-| **DIASCA Node Reference Implementation** | FastAPI & SQLModel scaffold with OpenAPI contract |
+| **Integration Mapping Guide** | Example workflows for mapping internal systems to the exchange model and reference API |
+| **Reference Node** | FastAPI & SQLModel scaffold with OpenAPI contract |
 | **Exchange Profiles** | Practical profiles for EUDR Article 9, compliance remediation, and sustainability metrics |
 | **GeoJSON Validator** | Python library for validating plot geometries |
 | **V1 Model** | Archive — original comprehensive model (reference only) |
@@ -139,7 +134,7 @@ LICENSE                     # MIT License
 
 ## Lessons Learned from recent Implementations
 
-When attempting to apply the original DIASCA model in Africa:
+When attempting to apply the original V1 model in Africa:
 
 - The team only needed:
   - Plots
@@ -191,7 +186,7 @@ Person / Enterprise ─── Relationship ─── Site
                                          Claim ──── Evidence
 ```
 
-This structure is sufficient to support:
+This structure is designed to support data exchange for:
 
 - EUDR
 - Compliance
@@ -205,11 +200,11 @@ This structure is sufficient to support:
 
 Instead of expanding the core model, use **Exchange Profiles**.
 
-> An Exchange Profile defines the **minimum dataset required** for a specific use case.
+> An Exchange Profile defines the **minimum dataset for exchange** in a specific use case.
 
 ### EUDR Exchange Profile
 
-Minimum required:
+Minimum dataset proposed in the exchange profile:
 
 | Field | From Semantic Core |
 |------|---------------------|
@@ -265,7 +260,7 @@ Proposed answer:
 
 ---
 
-## Questions DIASCA Should Be Able to Answer
+## Questions the Exchange Reference Explores
 
 This project aims to propose answers to:
 
@@ -283,7 +278,7 @@ This project aims to propose answers to:
 - Small core, many profiles
 - Tool-agnostic
 - Implementation-friendly
-- Field-proven
+- Informed by field experience
 - Easy to explain visually
 
 ---

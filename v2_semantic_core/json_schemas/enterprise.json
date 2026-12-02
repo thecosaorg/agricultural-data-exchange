@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://diasca.org/schemas/v2/enterprise.json",
-  "title": "DIASCA Enterprise Entity",
+  "title": "Enterprise Entity",
   "description": "Represents an organization participating in the agricultural supply chain.",
   "type": "object",
   "required": ["enterprise_id", "legal_name", "enterprise_type", "created_at", "created_by_system"],

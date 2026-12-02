@@ -1,15 +1,14 @@
 // ============================================================================
-// DIASCA Exchange Profile: EU Deforestation Regulation (EUDR)
+// COSA Agricultural Data Exchange Reference: EUDR Exchange Profile
 // DBML Subset View
 // ============================================================================
 
 Project diasca_eudr_profile {
   database_type: 'PostgreSQL'
   Note: '''
-    # DIASCA EUDR Exchange Profile
+    # EUDR Exchange Profile
 
-    Subset DBML schema defining compulsory entities and relations required
-    for EUDR Due Diligence Statements (DDS).
+    Reference DBML subset for exchanging data relevant to EUDR due diligence.
   '''
 }
 

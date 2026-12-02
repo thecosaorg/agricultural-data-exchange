@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://diasca.org/schemas/v2/person.json",
-  "title": "DIASCA Person Entity",
+  "title": "Person Entity",
   "description": "Represents an individual actor participating in the agricultural supply chain.",
   "type": "object",
   "required": ["person_id", "name", "role", "created_at", "created_by_system"],

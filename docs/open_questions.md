@@ -26,7 +26,7 @@
 **Options:**
 
 - Use existing identifiers (tax ID, GLN)
-- Define DIASCA-specific identifiers
+- Define identifiers specific to the exchange model
 - Support multiple identifier types
 
 **Status:** Open
@@ -35,7 +35,7 @@
 
 ## 3. Data Space Integration
 
-**Question:** What is a "data space" in practical terms for DIASCA?
+**Question:** How could implementations of the exchange reference participate in a data space?
 
 **Considerations:**
 
@@ -63,7 +63,7 @@
 
 ## 5. Governance Model
 
-**Question:** Who maintains and evolves DIASCA?
+**Question:** How should the exchange reference be maintained and evolve?
 
 **Considerations:**
 

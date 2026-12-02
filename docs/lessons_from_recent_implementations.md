@@ -10,7 +10,7 @@
 
 ## Key Observations
 
-When attempting to apply the original DIASCA model in Africa:
+When attempting to apply the original V1 model in Africa:
 
 - The team only needed:
   - Plots
@@ -38,7 +38,7 @@ This experience heavily informs the Semantic Core:
 
 | V1 Complexity | V2 Simplification |
 |---------------|-------------------|
-| 20+ entity types | 6 core concepts |
+| 20+ entity types | 9 core concepts in the current V2 |
 | Mandatory fields everywhere | Flexible, profile-based |
 | Coupled to specific tools | Tool-agnostic |
 | All-or-nothing adoption | Incremental adoption |

@@ -1,21 +1,14 @@
 openapi: 3.1.0
 info:
-  title: DIASCA DPI Node API
+  title: COSA Agricultural Data Exchange Reference API
   description: |
-    API Contract for the Data Interoperability for Agricultural Supply Chain Actors (DIASCA) Digital Public Infrastructure.
-    This API follows a Hybrid Design: standard RESTful CRUD for resource retrieval/creation, combined with Domain Operations (RPC-style) for state transitions and business actions.
+    Reference API for agricultural supply-chain data exchange, combining REST resource endpoints with domain operations for supply-chain events.
+    The underlying semantic core was developed by COSA with funding from GIZ and technical contributions from Hornbill Ag, as part of COSA's work with the Digital Integration of Agricultural Supply Chains Alliance (DIASCA).
   version: 1.0.0
-  contact:
-    name: DIASCA Protocol Team
-    email: api@diasca.org
 
 servers:
-  - url: https://api.diasca.org
-    description: Production DPI Node
-  - url: https://staging-api.diasca.org
-    description: Sandbox/Staging Node
   - url: http://localhost:8080
-    description: Local Development
+    description: Local development
 
 security:
   - OAuth2: []

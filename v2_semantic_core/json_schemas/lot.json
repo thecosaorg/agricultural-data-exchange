@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://diasca.org/schemas/v2/lot.json",
-  "title": "DIASCA Lot Entity",
+  "title": "Lot Entity",
   "description": "Represents the traceable unit of product — the central traceability object.",
   "type": "object",
   "required": ["lot_id", "product_type", "origin_site_id", "quantity", "unit", "owner_enterprise_id", "created_at", "created_by_system"],

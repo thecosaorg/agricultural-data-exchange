@@ -1,9 +1,9 @@
 -- ============================================================================
--- DIASCA Semantic Core V2 - PostgreSQL DDL
+-- COSA Agricultural Data Exchange Reference: Semantic Core V2 - PostgreSQL DDL
 -- ============================================================================
 --
 -- Minimal semantic core for agricultural supply chain data exchange.
--- 9 core concepts developed by COSA under GIZ funding, with technical contributions from Hornbill.
+-- 9 core concepts developed by COSA under GIZ funding, with technical contributions from Hornbill Ag.
 --
 -- Philosophy: Interoperability requires a small shared semantic core,
 --             not a comprehensive data model.
@@ -570,5 +570,5 @@ CREATE TRIGGER evidence_updated_at      BEFORE UPDATE ON evidence      FOR EACH 
 -- GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO diasca_app;
 
 -- ============================================================================
--- END OF DIASCA SEMANTIC CORE V2 DDL
+-- END OF SEMANTIC CORE V2 DDL
 -- ============================================================================

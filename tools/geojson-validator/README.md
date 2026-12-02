@@ -1,14 +1,14 @@
-# DIASCA GeoJSON Validator
+# GeoJSON Validator
 
 > Python library for validating GeoJSON plot geometries in agricultural supply chains.
 
-Part of the [DIASCA](../../README.md) data exchange toolkit.
+Part of the [COSA Agricultural Data Exchange Reference](../../README.md).
 
 ## 🎯 Purpose
 
 This library validates GeoJSON files to ensure plot geometries are correctly formatted and compliant with spatial standards required for:
 
-- **EUDR compliance** – Validate plot polygons for deforestation-free sourcing
+- **Geolocation data quality** – Validate plot geometry used in EUDR due diligence workflows
 - **Traceability** – Ensure site geometries meet data quality requirements
 - **Data exchange** – Validate GeoJSON before import/export
 
@@ -94,4 +94,4 @@ MIT License – See [LICENSE](../../LICENSE)
 
 ---
 
-_Part of the DIASCA project, maintained by [COSA](https://thecosa.org)_
+_Maintained by [COSA](https://thecosa.org/)_

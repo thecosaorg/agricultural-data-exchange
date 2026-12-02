@@ -4,7 +4,7 @@
 
 ## Overview
 
-The V2 Semantic Core defines **9 core concepts** providing an interoperable foundation for agricultural traceability, EUDR compliance, and sustainability data exchange. Developed by COSA under GIZ funding, incorporating technical contributions from Hornbill.
+The COSA Agricultural Data Exchange Reference uses **nine core concepts** for agricultural traceability, EUDR-related due diligence, and sustainability data exchange. COSA developed the V2 Semantic Core with GIZ funding and technical contributions from Hornbill Ag.
 
 Key structural changes from the previous version:
 
