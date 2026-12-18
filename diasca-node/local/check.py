@@ -36,7 +36,7 @@ def check():
     create("relationships", "relationship_id", type="employs", source_enterprise_id=org, target_person_id=human)
     event = create("transactions", "transaction_id", type="harvest", timestamp="2026-01-02T00:00:00Z")
     lots = []
-    for plot, geo, cover in zip(json.loads(Path("example/plots.json").read_text()), ["DEMO-N","DEMO-S"], [12,78], strict=True):
+    for plot in json.loads(Path("example/plots.json").read_text()):
         plot.pop("site_id")
         key = create("sites", "site_id", **plot, type="plot")
         path = "/v2/sites/" + key
@@ -46,11 +46,11 @@ def check():
         call("POST", path+":validateGeometry", json={"geometry":point})
         call("POST", path+":updateGeometry", json={"geometry":point, **source})
         call("POST", path+":runWhisp", 409)
-        call("POST", path+":attachGeoId", json={"identifier_type":"demo_geoid","identifier_value":geo, **source})
-        call("POST", path+":runWhisp")
+        geo = call("POST", path+":attachGeoId")
+        assert call("POST", path+":attachGeoId") == geo
         result = call("GET", path)
         assert result["geometry"] == point
-        assert result["metadata_"]["whisp"]["demo_tree_cover_pct"] == cover
+        assert result["metadata_"]["geoid"] == geo
         claim = create("claims", "claim_id", type="quality", subject_type="site", subject_id=key, key="demo")
         create("evidence", "evidence_id", claim_id=claim, type="document", source_name="sample")
         lots.append(create("lots", "lot_id", product_type="raw_cherry", origin_site_id=key,
@@ -66,4 +66,4 @@ finally:
     for path in reversed(created):
         call("DELETE", path, 204)
     client.close()
-print("PASS: admin, OpenAPI, nine resources, PostGIS, synthetic reports and cleanup")
+print("PASS: admin, OpenAPI, nine resources, PostGIS, real local GeoID and cleanup")

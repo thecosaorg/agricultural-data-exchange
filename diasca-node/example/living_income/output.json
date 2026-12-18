@@ -1,0 +1,10 @@
+{
+  "household_id": "HH-01",
+  "period": "2025",
+  "currency": "USD",
+  "unit": "household/year",
+  "net_household_income": 3500,
+  "benchmark": 4200,
+  "gap": -700,
+  "unpaid_family_labor_opportunity_cost": null
+}

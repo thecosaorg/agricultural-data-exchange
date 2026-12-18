@@ -16,6 +16,32 @@ services:
       interval: 5s
       timeout: 4s
       retries: 20
+  geodb:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: geoid
+      POSTGRES_PASSWORD: ${GEOID_PASSWORD:?}
+      POSTGRES_DB: geoid
+    volumes: ["geo_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "geoid"]
+      interval: 5s
+      retries: 20
+  geoid:
+    image: diasca-geoid:bcafeb5
+    pull_policy: never
+    command: ["sh", "-ec", "geoid migrate && exec geoid web"]
+    environment:
+      GEOID_DATABASE_URL: postgresql+asyncpg://geoid:${GEOID_PASSWORD:?}@geodb:5432/geoid
+      GEOID_BASE_URL: http://geoid:8000
+      GEOID_INSTANCE_ID: diasca-local
+    depends_on:
+      geodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=4)"]
+      interval: 5s
+      retries: 20
   app:
     build: .
     container_name: diasca-node
@@ -24,8 +50,11 @@ services:
       DATABASE_URL: postgresql+asyncpg://diasca_app:${APP_PASSWORD:?}@db:5432/diasca_node
       SECRET_KEY: ${SECRET_KEY:?}
       ENVIRONMENT: local
+      WHISP_API_KEY: ${WHISP_API_KEY:-}
       DIASCA_LOCAL_API: "1"
     depends_on:
+      geoid:
+        condition: service_healthy
       db:
         condition: service_healthy
     healthcheck:
@@ -35,3 +64,4 @@ services:
       retries: 10
 volumes:
   pgdata:
+  geo_data:

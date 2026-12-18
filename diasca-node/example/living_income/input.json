@@ -1,0 +1,72 @@
+{
+  "household_id": {
+    "value": "HH-01",
+    "unit": "id",
+    "source": "observed"
+  },
+  "farm_id": {
+    "value": "F-01",
+    "unit": "id",
+    "source": "observed"
+  },
+  "location": {
+    "value": "Sample district",
+    "unit": "district",
+    "source": "observed"
+  },
+  "household_size": {
+    "value": 4,
+    "unit": "people",
+    "source": "observed"
+  },
+  "reporting_period": {
+    "value": "2025",
+    "unit": "calendar year",
+    "source": "observed"
+  },
+  "currency": {
+    "value": "USD",
+    "unit": "ISO 4217",
+    "source": "observed"
+  },
+  "crop": {
+    "value": "coffee",
+    "unit": "crop",
+    "source": "observed"
+  },
+  "crop_sales": {
+    "value": 4000,
+    "unit": "USD/household/year",
+    "source": "observed"
+  },
+  "paid_production_costs": {
+    "value": 1000,
+    "unit": "USD/household/year",
+    "source": "estimated"
+  },
+  "other_net_farm_income": {
+    "value": 500,
+    "unit": "USD/household/year",
+    "source": "estimated"
+  },
+  "off_farm_income": {
+    "value": 0,
+    "unit": "USD/household/year",
+    "source": "observed"
+  },
+  "unpaid_family_labor_opportunity_cost": {
+    "value": null,
+    "unit": "USD/household/year",
+    "source": "estimated"
+  },
+  "benchmark": {
+    "value": 4200,
+    "unit": "USD/household/year",
+    "source": "proxy"
+  },
+  "benchmark_reference": {
+    "value": "SYNTHETIC-2025",
+    "unit": "id",
+    "source": "proxy"
+  }
+}

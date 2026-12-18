@@ -18,5 +18,5 @@ class HouseholdYear(BaseModel):
 
 class LivingIncome(Protocol):
     def gap(self, record: HouseholdYear) -> Decimal:
-        """Pending agreement on scope, comparability and sign."""
+        """Net household income minus the comparable benchmark. Negative means shortfall."""
         ...

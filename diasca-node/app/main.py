@@ -18,6 +18,8 @@ app.add_middleware(
 import os
 
 if os.getenv("DIASCA_LOCAL_API") == "1":
+    from local.errors import install
+    install(app)
     from local.api import router as api_router
 else:
     from app.routers import router as api_router
