@@ -1,5 +1,16 @@
 # DIASCA Node • Synthetic plot walkthrough
 
+## Completion plan and acceptance evidence
+
+The current Docker and in-memory examples use synthetic responses. A passing local check does not establish provider integration or external review. Track the following gates in this runbook. Record the tested commit, date, reviewer, command, expected and actual output, fixes and outstanding issues. Exclude credentials and personal data.
+
+1. **Agree the example.** Roger verifies Node, provider access, supported geometries and blockers. With Pavel, agree synthetic or approved plots, required fields, schema version, mappings and expected results. Identify the July 2025 second edition of the DIASCA Farmer Actual and Living Income Guidance before validating the income draft.
+2. **Stage 1 — integrate and retrieve.** Extend [the local API](../local/api.py) and [client](../local/check.py). Create and read a Site via HTTP, validate the stored geometry, generate or resolve its real GeoID, run WHISP on that input and persist the result with Site ID, input reference, analysis date and available source/version information. Read it back after restart, compare with the provider response and exercise a failed request. Check that changing geometry cannot leave an obsolete result attached. Document provider configuration, access failures and limitations.
+3. **Stage 2 — validate the API.** Align [OpenAPI](../openapi.yaml), Swagger and the client. Document authentication, endpoints, valid JSON, update and retrieval responses. Test missing fields, invalid geometry and broken references. Specify expected statuses and assert a consistent JSON error with field or record, problem and correction. Show that rejected requests leave data unchanged. Separate offline and live checks.
+4. **Stage 3 — finish the design.** Expand [the lot outline](#3-plan-lot-traceability-design-only) with dated plot, lot, event and evidence IDs, units, quantities and mappings back from both outputs. Agree conversions, losses, missing origins and reconciliation with Pavel. Record his review. Processing and automated lineage verification are future work.
+5. **Stage 4 — complete the draft module.** Expand [the draft](living_income.py) into a folder with a README and paired synthetic input/output files. Include household and farm IDs, location, size, period, sales, production costs, other farm and off-farm income, currency and units. Mark each input observed, estimated or proxy. Keep missing values distinct from zero and unpaid family labor separate as an opportunity cost. Distinguish costs from household income. Document net income, benchmark and signed gap. Record open questions about country, crop, period, sources, Ethiopia Kobo gaps, benchmark adjustments, self-consumption, mixed crops, shared costs, Node mappings and sharing. No calculation engine is required.
+6. **Final walkthrough.** Have a second person run the documented example from a clean environment. Capture Pavel's review of the sample, results and lot outline. Fix issues, repeat the checks and link the code and evidence here. Keep this gate open until these reviews and the live run are documented.
+
 ## Local Docker environment with persistent data
 
 Start Docker Desktop with Linux containers. In PowerShell from the repository root, enter the Node directory. Generate credentials once on a fresh checkout. If Python is unavailable, substitute `docker run --rm -v "${PWD}:/work" -w /work python:3.12-slim python local/setup.py` for the Python command.
@@ -16,7 +27,7 @@ docker compose exec -T db psql -U diasca_app -d diasca_node -c 'SELECT name, ST_
 
 Expect two healthy containers, PASS and two sample points North and South on a fresh install. Seed skips existing UUIDs. The check creates and removes its own temporary records. Repeat it after restarting with `docker compose stop` and `docker compose up -d --wait`. The named volume diasca-local_pgdata persists. Avoid removing it or replacing .env. Keep the file private and out of Git. PostgreSQL reads its initialization settings on first volume creation only.
 
-Open [Swagger](http://127.0.0.1:8000/docs), [plots](http://127.0.0.1:8000/v2/sites/), [platforms](http://127.0.0.1:8000/admin/platforms) and [scopes](http://127.0.0.1:8000/admin/scopes). Use a trusted local machine only. The development API and admin have no access control. Connect a database client to 127.0.0.1 port 5434, database diasca_node, schema diasca, user diasca_app with APP_PASSWORD from .env. The app connects internally to db:5432.
+Open [Swagger](http://127.0.0.1:8000/docs), [plots](http://127.0.0.1:8000/v2/sites/), [platforms](http://127.0.0.1:8000/admin/platforms) and [scopes](http://127.0.0.1:8000/admin/scopes). Use a trusted local machine only. The development API and admin have no access control. Connect a database client to 127.0.0.1 port 5436, database diasca_node, schema diasca, user diasca_app with APP_PASSWORD from .env. The app connects internally to db:5432.
 
 Compose enables DIASCA_LOCAL_API. This profile exposes database-backed CRUD at /v2/ and uses the existing admin views. Supply timezone-aware transaction timestamps such as 2026-01-02T00:00:00Z. See local/check.py for complete requests. For North, POST /v2/sites/10000000-0000-4000-8000-000000000001:runWhisp and verify DEMO-N in the response. The GeoID and WHISP operations use synthetic point fixtures only. PostGIS checks geometry separately. The API does not enforce business rules for lot accounting or calculate living income.
 
@@ -90,6 +101,8 @@ Inspect example/living_income.py and discuss HouseholdYear and the LivingIncome 
 - Which household size, region, year and benchmark publisher apply?
 - Which off-farm income, own consumption, costs and losses count?
 - How should missing values, currency conversion and inflation be handled?
-- Should a surplus yield a negative gap or zero? Which aggregation and disclosure limits apply?
+- Which aggregation and disclosure limits apply?
+
+The signed gap equals net household income minus the applicable living-income benchmark. A negative result indicates a shortfall. A positive result indicates a surplus.
 
 After agreement add approved synthetic cases below, at and above the benchmark and reject incompatible periods or currencies before calculating.
