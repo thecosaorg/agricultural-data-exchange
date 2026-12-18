@@ -1,0 +1,10 @@
+*
+!app/
+!example/
+!local/
+!alembic/
+!alembic.ini
+!pyproject.toml
+!README.md
+**/__pycache__
+**/*.pyc

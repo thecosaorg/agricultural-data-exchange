@@ -1,4 +1,4 @@
-from datetime import datetime, date
+from datetime import UTC, datetime, date
 from typing import Optional, Dict, Any
 from uuid import UUID, uuid4
 from sqlmodel import SQLModel, Field
@@ -27,5 +27,5 @@ class ClaimBase(SQLModel):
 class Claim(ClaimBase, table=True):
     __tablename__ = "claim"
     claim_id: UUID = Field(default_factory=uuid4, primary_key=True)
-    created_at: datetime = Field(default_factory=datetime.utcnow, nullable=False)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC), nullable=False)
     updated_at: Optional[datetime] = None

@@ -1,5 +1,31 @@
 # DIASCA Node • Synthetic plot walkthrough
 
+## Local Docker environment with persistent data
+
+Start Docker Desktop with Linux containers. In PowerShell from the repository root, enter the Node directory. Generate credentials once on a fresh checkout. If Python is unavailable, substitute `docker run --rm -v "${PWD}:/work" -w /work python:3.12-slim python local/setup.py` for the Python command.
+
+```powershell
+cd diasca-node
+if (!(Test-Path .env)) { python local/setup.py }
+docker compose up -d --build --wait
+docker compose ps
+docker compose exec -T app python -m local.seed
+docker compose exec -T app python -m local.check
+docker compose exec -T db psql -U diasca_app -d diasca_node -c 'SELECT name, ST_AsText(geometry) FROM diasca.site'
+```
+
+Expect two healthy containers, PASS and two sample points North and South on a fresh install. Seed skips existing UUIDs. The check creates and removes its own temporary records. Repeat it after restarting with `docker compose stop` and `docker compose up -d --wait`. The named volume diasca-local_pgdata persists. Avoid removing it or replacing .env. Keep the file private and out of Git. PostgreSQL reads its initialization settings on first volume creation only.
+
+Open [Swagger](http://127.0.0.1:8000/docs), [plots](http://127.0.0.1:8000/v2/sites/), [platforms](http://127.0.0.1:8000/admin/platforms) and [scopes](http://127.0.0.1:8000/admin/scopes). Use a trusted local machine only. The development API and admin have no access control. Connect a database client to 127.0.0.1 port 5434, database diasca_node, schema diasca, user diasca_app with APP_PASSWORD from .env. The app connects internally to db:5432.
+
+Compose enables DIASCA_LOCAL_API. This profile exposes database-backed CRUD at /v2/ and uses the existing admin views. Supply timezone-aware transaction timestamps such as 2026-01-02T00:00:00Z. See local/check.py for complete requests. For North, POST /v2/sites/10000000-0000-4000-8000-000000000001:runWhisp and verify DEMO-N in the response. The GeoID and WHISP operations use synthetic point fixtures only. PostGIS checks geometry separately. The API does not enforce business rules for lot accounting or calculate living income.
+
+The local Alembic revision local_001 creates the SQLModel tables on a fresh schema. It uses PostGIS geometry and a separate migration directory. Use `python -m local.migrate` inside the app container, as the startup command does. Do not mix the historical 001 SQL migration with this database. For errors inspect `docker compose logs --tail 50 app db`, verify free ports and credentials, and keep logs private.
+
+## Optional in-memory walkthrough
+
+The remaining steps run a separate example process with /example routes and no persistent data. Stop the Docker stack first if you need to avoid confusing the two servers.
+
 Run from the repository root in PowerShell with Python 3.12 and pip. Use a clean checkout without a custom diasca-node/.env. Install requires package index access. The walkthrough itself runs offline.
 
 ## 1. Connect the sample plots

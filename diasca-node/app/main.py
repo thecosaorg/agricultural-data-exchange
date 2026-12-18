@@ -15,7 +15,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-from app.routers import router as api_router
+import os
+
+if os.getenv("DIASCA_LOCAL_API") == "1":
+    from local.api import router as api_router
+else:
+    from app.routers import router as api_router
 from app.admin import router as admin_router
 
 app.include_router(api_router)
