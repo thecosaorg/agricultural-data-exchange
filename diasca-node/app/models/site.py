@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Optional, Dict, Any
 from uuid import UUID, uuid4
 from sqlmodel import SQLModel, Field
@@ -28,5 +28,5 @@ class Site(SiteBase, table=True):
     __tablename__ = "site"
     site_id: UUID = Field(default_factory=uuid4, primary_key=True)
     geometry: Optional[Any] = Field(default=None, sa_column=Column(Geometry(geometry_type="GEOMETRY", srid=4326)))
-    created_at: datetime = Field(default_factory=datetime.utcnow, nullable=False)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC), nullable=False)
     updated_at: Optional[datetime] = None

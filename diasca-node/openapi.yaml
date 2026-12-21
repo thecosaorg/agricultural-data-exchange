@@ -1,3 +1,4 @@
+# Reference design only. Docker profile 2.0.0-local: local/openapi.json and http://127.0.0.1:8000/docs
 openapi: 3.1.0
 info:
   title: COSA Agricultural Data Exchange Reference API

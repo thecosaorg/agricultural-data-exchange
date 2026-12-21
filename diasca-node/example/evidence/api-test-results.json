@@ -1,0 +1,128 @@
+{
+  "commit": "232b299df6d8e8fb04a3683bf51e7ebe5378f313",
+  "utc": "2026-12-21T15:38:59.493274+00:00",
+  "geoid": "local FAO",
+  "whisp": "simulation only",
+  "records": [
+    {
+      "id": "T01",
+      "case": "North",
+      "expected": 200,
+      "actual": 200,
+      "detail": "205f3802-93fc-8afd-90c4-89368b54f13f",
+      "status": "PASS"
+    },
+    {
+      "id": "T02",
+      "case": "South",
+      "expected": 200,
+      "actual": 200,
+      "detail": "76423046-0755-8d1a-81a2-d91f00644984",
+      "status": "PASS"
+    },
+    {
+      "id": "T03",
+      "case": "Polygon",
+      "expected": 200,
+      "actual": 200,
+      "detail": "9c8821bb-e4a3-89a2-86bf-8a42cb240ba0",
+      "status": "PASS"
+    },
+    {
+      "id": "T04",
+      "case": "Invalid latitude",
+      "expected": 422,
+      "actual": 422,
+      "detail": "Report unchanged",
+      "status": "PASS"
+    },
+    {
+      "id": "T05",
+      "case": "Missing GeoID",
+      "expected": 409,
+      "actual": 409,
+      "detail": "Call attachGeoId first",
+      "status": "PASS"
+    },
+    {
+      "id": "T06",
+      "case": "Invalid key",
+      "expected": 503,
+      "actual": 503,
+      "detail": "Provider HTTP 401",
+      "status": "PASS"
+    },
+    {
+      "id": "T07",
+      "case": "Unavailable",
+      "expected": 503,
+      "actual": 503,
+      "detail": "Provider HTTP 503",
+      "status": "PASS"
+    },
+    {
+      "id": "T08",
+      "case": "Timeout",
+      "expected": 504,
+      "actual": 504,
+      "detail": "Provider timeout",
+      "status": "PASS"
+    },
+    {
+      "id": "T09",
+      "case": "Quota",
+      "expected": 503,
+      "actual": 503,
+      "detail": "Provider HTTP 429",
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "case": "Incomplete result",
+      "expected": 502,
+      "actual": 502,
+      "detail": "Expected one completed WHISP feature",
+      "status": "PASS"
+    },
+    {
+      "id": "T11",
+      "case": "Wrong geometry",
+      "expected": 502,
+      "actual": 502,
+      "detail": "Provider geometry does not match Site",
+      "status": "PASS"
+    },
+    {
+      "id": "T12",
+      "case": "Repeat",
+      "expected": 200,
+      "actual": 200,
+      "detail": "Equivalent result, latest persisted",
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "case": "Changed geometry",
+      "expected": 200,
+      "actual": 200,
+      "detail": "GeoID and report invalidated",
+      "status": "PASS"
+    },
+    {
+      "id": "T14",
+      "case": "Restart",
+      "expected": 200,
+      "actual": 200,
+      "detail": "PostgreSQL restarted, reports identical",
+      "status": "PASS"
+    },
+    {
+      "id": "T15",
+      "case": "Failed refresh",
+      "expected": 502,
+      "actual": 502,
+      "detail": "Provider HTTP 500, last valid report retained",
+      "status": "PASS"
+    }
+  ]
+}

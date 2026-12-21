@@ -1,0 +1,201 @@
+{
+  "commit": "232b299df6d8e8fb04a3683bf51e7ebe5378f313",
+  "utc": "2026-12-21T15:38:59.498218+00:00",
+  "geoid": "local FAO",
+  "whisp": "simulation only",
+  "records": [
+    {
+      "provider": "WHISP",
+      "execution_mode": "mock",
+      "is_simulated": true,
+      "scenario_id": "T01",
+      "provider_version": "mock-v1",
+      "validation_status": "passed",
+      "site_id": "aa49a8e2-91de-4ecc-adf5-052d73643421",
+      "geoid": "205f3802-93fc-8afd-90c4-89368b54f13f",
+      "input_geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.21,
+          6.12
+        ]
+      },
+      "analysis_date": "2026-12-21T15:38:24.906134+00:00",
+      "source_system": "http://whisp-mock:8000/api/submit/geojson",
+      "processing_metadata": {
+        "version": "mock-v1"
+      },
+      "result": {
+        "code": "analysis_completed",
+        "message": "Synthetic example only",
+        "data": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  -1.21,
+                  6.12
+                ]
+              },
+              "properties": {
+                "simulation": true,
+                "plotId": 1,
+                "Unit": "ha",
+                "scenario": "T01",
+                "risk_pcrop": "low",
+                "whisp_processing_metadata": {
+                  "version": "mock-v1"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "provider": "WHISP",
+      "execution_mode": "mock",
+      "is_simulated": true,
+      "scenario_id": "T02",
+      "provider_version": "mock-v1",
+      "validation_status": "passed",
+      "site_id": "d9c7e0ac-40b2-45a5-8de4-570fe34e7ff2",
+      "geoid": "76423046-0755-8d1a-81a2-d91f00644984",
+      "input_geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.22,
+          6.11
+        ]
+      },
+      "analysis_date": "2026-12-21T15:38:25.034542+00:00",
+      "source_system": "http://whisp-mock:8000/api/submit/geojson",
+      "processing_metadata": {
+        "version": "mock-v1"
+      },
+      "result": {
+        "code": "analysis_completed",
+        "message": "Synthetic example only",
+        "data": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "geometry": {
+                "type": "Point",
+                "coordinates": [
+                  -1.22,
+                  6.11
+                ]
+              },
+              "properties": {
+                "simulation": true,
+                "plotId": 1,
+                "Unit": "ha",
+                "scenario": "T02",
+                "risk_pcrop": "high",
+                "whisp_processing_metadata": {
+                  "version": "mock-v1"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "provider": "WHISP",
+      "execution_mode": "mock",
+      "is_simulated": true,
+      "scenario_id": "T03",
+      "provider_version": "mock-v1",
+      "validation_status": "passed",
+      "site_id": "c72947d1-a9af-4f01-8689-3d29034beb21",
+      "geoid": "9c8821bb-e4a3-89a2-86bf-8a42cb240ba0",
+      "input_geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -1.21,
+              6.12
+            ],
+            [
+              -1.209,
+              6.12
+            ],
+            [
+              -1.209,
+              6.121
+            ],
+            [
+              -1.21,
+              6.121
+            ],
+            [
+              -1.21,
+              6.12
+            ]
+          ]
+        ]
+      },
+      "analysis_date": "2026-12-21T15:38:25.166949+00:00",
+      "source_system": "http://whisp-mock:8000/api/submit/geojson",
+      "processing_metadata": {
+        "version": "mock-v1"
+      },
+      "result": {
+        "code": "analysis_completed",
+        "message": "Synthetic example only",
+        "data": {
+          "type": "FeatureCollection",
+          "features": [
+            {
+              "type": "Feature",
+              "geometry": {
+                "type": "Polygon",
+                "coordinates": [
+                  [
+                    [
+                      -1.21,
+                      6.12
+                    ],
+                    [
+                      -1.209,
+                      6.12
+                    ],
+                    [
+                      -1.209,
+                      6.121
+                    ],
+                    [
+                      -1.21,
+                      6.121
+                    ],
+                    [
+                      -1.21,
+                      6.12
+                    ]
+                  ]
+                ]
+              },
+              "properties": {
+                "simulation": true,
+                "plotId": 1,
+                "Unit": "ha",
+                "scenario": "T03",
+                "risk_pcrop": "low",
+                "whisp_processing_metadata": {
+                  "version": "mock-v1"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
