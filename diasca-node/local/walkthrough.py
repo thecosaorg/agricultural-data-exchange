@@ -18,8 +18,8 @@ base = "/v2/sites/"
 
 
 async def run(live):
-    if live and not os.getenv("WHISP_API_KEY"):
-        raise SystemExit("Missing WHISP_API_KEY in app container")
+    if live and (os.getenv("WHISP_MODE") != "live" or not os.getenv("WHISP_API_KEY")):
+        raise SystemExit("Require WHISP_MODE=live and WHISP_API_KEY in app container")
     transport = None if live else httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(base_url="http://127.0.0.1:8000", transport=transport,
                                  trust_env=False, timeout=180) as client:
@@ -50,12 +50,12 @@ async def run(live):
             if live:
                 report = await call("POST", path+":runWhisp")
             else:
-                with patch.dict(os.environ, {"WHISP_API_KEY":""}):
+                with patch.dict(os.environ, {"WHISP_API_KEY":"", "WHISP_MODE":"live","WHISP_API_URL":""}):
                     await call("POST", path+":runWhisp", 503)
                 reply = {"code": "analysis_completed", "data": {"type": "FeatureCollection",
-                         "features": [{"type": "Feature", "properties": {"test_only": True},
+                         "features": [{"type": "Feature", "properties": {"test_only": True, "simulation": True},
                                        "geometry": {"type":"Point","coordinates":[0,0]}}]}}
-                with patch.dict(os.environ, {"WHISP_API_KEY":"test"}), patch.object(
+                with patch.dict(os.environ, {"WHISP_API_KEY":"test","WHISP_MODE":"mock","WHISP_API_URL":""}), patch.object(
                         providers, "post", return_value=reply) as mock:
                     await call("POST", path+":runWhisp", 502)
                     assert "whisp" not in (await call("GET", path))["metadata_"]

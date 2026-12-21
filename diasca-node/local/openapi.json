@@ -5428,7 +5428,7 @@
     },
     "/v2/sites/{key}:runWhisp": {
       "post": {
-        "description": "Submit stored geometry to external WHISP. Requires server-side WHISP_API_KEY and approved input.",
+        "description": "Run configured WHISP provider. Docker defaults to mock. Scenario headers require mock mode.",
         "operationId": "whisp_v2_sites__key__runWhisp_post",
         "parameters": [
           {
@@ -5439,6 +5439,23 @@
               "format": "uuid",
               "title": "Key",
               "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "x-whisp-scenario",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^T(0[1-9]|1[0-5])$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Whisp-Scenario"
             }
           }
         ],

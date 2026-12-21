@@ -2,7 +2,7 @@
 import json
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Header, Depends, HTTPException, Query
 from sqlalchemy import func, select
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -142,13 +142,14 @@ async def attach(key: UUID, db: AsyncSession = Depends(get_session)):
 
 
 @router.post("/v2/sites/{key}:runWhisp")
-async def whisp(key: UUID, db: AsyncSession = Depends(get_session)):
-    """Submit stored geometry to external WHISP. Requires server-side WHISP_API_KEY and approved input."""
+async def whisp(key: UUID, db: AsyncSession = Depends(get_session),
+                x_whisp_scenario: str | None = Header(None, pattern=r"^T(0[1-9]|1[0-5])$")):
+    """Run configured WHISP provider. Docker defaults to mock. Scenario headers require mock mode."""
     site = await locked_site(db, key)
     geo = (site.metadata_ or {}).get("geoid") or {}
     if geo.get("identifier_type") != "fao_geoid":
         raise HTTPException(409, "Call attachGeoId first")
-    report = await providers.analyse(key, await shape_for(db, site), geo["identifier_value"])
+    report = await providers.analyse(key, await shape_for(db, site), geo["identifier_value"], x_whisp_scenario)
     result_shape = report["result"]["data"]["features"][0]["geometry"]
     if not await db.scalar(select(func.ST_Equals(site.geometry, await geometry(db, result_shape)))):
         raise HTTPException(502, "Provider geometry does not match Site")
